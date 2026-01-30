@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>web payment fiff</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2f;
+      --text:#eaf1ff;
+      --muted:#9db0d0;
+      --line:rgba(255,255,255,.12);
+      --brand1:#2dd4bf;
+      --brand2:#3b82f6;
+      --danger:#fb7185;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      background:
+        radial-gradient(1000px 700px at 15% -10%, rgba(45,212,191,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 0%, rgba(59,130,246,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(251,113,133,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .wrap{max-width:980px;width:100%}
+    .top{
+      display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+      margin-bottom:14px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      box-shadow: 0 12px 28px rgba(59,130,246,.18);
+    }
+    h1{margin:0;font-size:20px}
+    .sub{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.35}
+    .pill{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);
+      padding:8px 10px;border-radius:999px;
+      backdrop-filter: blur(8px);
+      align-self:flex-start;
+    }
+    .grid{display:grid;grid-template-columns: 1.2fr .8fr;gap:14px}
+    @media (max-width: 880px){.grid{grid-template-columns:1fr}.top{flex-direction:column}}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .head{
+      padding:16px;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .head h2{margin:0;font-size:14px}
+    .head .hint{font-size:12px;color:var(--muted)}
+    .body{padding:16px}
+    label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px 2px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,16,28,.55);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(45,212,191,.6);
+      box-shadow: 0 0 0 4px rgba(45,212,191,.12);
+    }
+    textarea{min-height:92px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:520px){.row{grid-template-columns:1fr}}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+    .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .qbtn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:8px 10px;border-radius:999px;
+      font-size:12px;cursor:pointer;transition:.15s ease;
+    }
+    .qbtn:hover{transform:translateY(-1px);border-color: rgba(45,212,191,.55)}
+    .qbtn.active{
+      border-color: rgba(45,212,191,.75);
+      box-shadow: 0 0 0 3px rgba(45,212,191,.10);
+    }
+    .btn{
+      width:100%;
+      border:0;
+      padding:12px 14px;border-radius:14px;
+      font-weight:800;cursor:pointer;transition:.15s ease;
+      color:#051017;
+      background: linear-gradient(135deg, var(--brand1), var(--brand2));
+      box-shadow: 0 12px 30px rgba(59,130,246,.18);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn2{
+      margin-top:10px;width:100%;
+      border:1px solid rgba(255,255,255,.14);
+      padding:12px 14px;border-radius:14px;
+      font-weight:800;cursor:pointer;
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+    .warn{
+      display:none;
+      margin-top:10px;
+      font-size:12px;
+      color: rgba(251,191,36,.95);
+      border:1px solid rgba(251,191,36,.35);
+      background: rgba(251,191,36,.08);
+      padding:10px 12px;border-radius:14px;
+      line-height:1.4;
+    }
+    .ok{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:12px;color: rgba(45,212,191,.95);
+      border:1px solid rgba(45,212,191,.35);
+      background: rgba(45,212,191,.08);
+      padding:8px 10px;border-radius:999px;
+    }
+    .line{
+      display:flex;justify-content:space-between;gap:10px;
+      padding:10px 12px;border-radius:14px;
+      background: rgba(255,255,255,.03);
+      border:1px dashed rgba(255,255,255,.12);
+      font-size:13px;
+    }
+    .line b{font-weight:900}
+    .small{font-size:12px;color:var(--muted);line-height:1.55}
+    .preview{
+      display:none;margin-top:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,16,28,.45);
+      border-radius:14px;
+      padding:10px;
+      font-size:12px;color:var(--muted);
+      white-space:pre-wrap;word-break:break-word;line-height:1.45;
+    }
+    .footer{
+      margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      color:var(--muted);font-size:12px;
+    }
+    a{color:var(--brand1);text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>web payment fiff</h1>
+          <div class="sub">Laporan transfer akan dikirim ke email admin otomatis.</div>
+        </div>
+      </div>
+      <div class="pill">Form → Email (Gmail)</div>
+    </div>
+
+    <div class="grid">
+      <!-- FORM -->
+      <div class="card">
+        <div class="head">
+          <h2>Form Laporan Transfer</h2>
+          <div class="hint">Isi sesuai bukti transfer</div>
+        </div>
+        <div class="body">
+
+          <!--
+            ✅ KIRIM KE GMAIL via FormSubmit
+            - Pertama kali submit: FormSubmit kirim email verifikasi ke Gmail kamu.
+            - Setelah verified: semua submit masuk ke Gmail kamu.
+          -->
+          <form id="payForm" action="https://formsubmit.co/fiffzaky2007@gmail.com" method="POST">
+            <!-- Settings FormSubmit -->
+            <input type="hidden" name="_subject" value="Laporan Transfer - web payment fiff">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <!-- halaman sukses: pakai #success biar tetap 1 file -->
+            <input type="hidden" name="_next" value="https://example.com#success">
+            <!-- NOTE: _next akan di-set otomatis via JS ke URL situs kamu -->
+
+            <!-- Anti-spam honeypot (biarkan) -->
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="row">
+              <div>
+                <label for="nama">Nama Pengirim</label>
+                <input id="nama" name="Nama" placeholder="contoh: FIFF" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="email">Email Pengirim (opsional)</label>
+                <input id="email" name="Email" placeholder="contoh: pembeli@gmail.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <div>
+                <label for="produk">Produk / Order</label>
+                <input id="produk" name="Produk" placeholder="contoh: Script - Paket A" required />
+              </div>
+              <div>
+                <label for="metode">Metode Transfer</label>
+                <select id="metode" name="Metode">
+                  <option value="Transfer Bank">Transfer Bank</option>
+                  <option value="DANA">DANA</option>
+                  <option value="OVO">OVO</option>
+                  <option value="GoPay">GoPay</option>
+                  <option value="ShopeePay">ShopeePay</option>
+                  <option value="QRIS">QRIS</option>
+                </select>
+                <div class="quick" aria-label="Nominal cepat">
+                  <button type="button" class="qbtn" data-amount="10000">10K</button>
+                  <button type="button" class="qbtn" data-amount="25000">25K</button>
+                  <button type="button" class="qbtn" data-amount="50000">50K</button>
+                  <button type="button" class="qbtn" data-amount="100000">100K</button>
+                  <button type="button" class="qbtn" data-amount="250000">250K</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <div>
+                <label for="nominal">Nominal (Rp)</label>
+                <input id="nominal" name="Nominal" inputmode="numeric" placeholder="contoh: 50000" required />
+              </div>
+              <div>
+                <label for="tanggal">Tanggal & Jam Transfer</label>
+                <input id="tanggal" name="Waktu Transfer" type="datetime-local" />
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <div>
+                <label for="bank">Bank / E-Wallet Tujuan</label>
+                <input id="bank" name="Tujuan Transfer" placeholder="contoh: BCA 1234567890 a/n FIFF" required />
+              </div>
+              <div>
+                <label for="ref">Nomor Referensi (opsional)</label>
+                <input id="ref" name="No Referensi" placeholder="contoh: 123456789 / TRX ID" />
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label for="catatan">Catatan (opsional)</label>
+              <textarea id="catatan" name="Catatan" placeholder="contoh: sudah transfer, mohon diproses cepat"></textarea>
+            </div>
+
+            <div id="warn" class="warn">⚠️ Lengkapi field wajib: Nama, Produk, Nominal, dan Tujuan Transfer.</div>
+
+            <button id="sendBtn" class="btn" style="margin-top:14px;" type="submit">
+              Kirim Laporan Transfer
+            </button>
+            <button id="copyBtn" class="btn2" type="button">Copy Ringkasan</button>
+
+            <div id="preview" class="preview"></div>
+
+            <div class="footer">
+              <div class="small">
+                Setelah klik kirim, laporan masuk ke email admin: <b>fiffzaky2007@gmail.com</b>
+              </div>
+              <div class="small">© <span id="year"></span> fiff</div>
+            </div>
+
+            <!-- data tambahan untuk email -->
+            <input type="hidden" name="Sumber" value="web payment fiff">
+            <input type="hidden" id="userAgent" name="User Agent">
+            <input type="hidden" id="pageUrl" name="URL Halaman">
+          </form>
+
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="card">
+        <div class="head">
+          <h2>Info</h2>
+          <div class="ok">✓ Siap digunakan</div>
+        </div>
+        <div class="body">
+          <div class="line"><span>Email Admin</span><b>fiffzaky2007@gmail.com</b></div>
+          <div class="line"><span>Status</span><b id="statusText">Siap kirim laporan</b></div>
+
+          <div class="divider"></div>
+
+          <div class="small">
+            <b>Penting:</b><br>
+            • Pertama kali dipakai, kamu akan dapat email verifikasi dari FormSubmit.<br>
+            • Setelah diverifikasi, semua laporan masuk ke Gmail kamu.<br>
+            • Karena email dikirim via layanan form, ini bisa dipakai di hosting statis (GitHub Pages/Netlify).
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="small" id="successBox" style="display:none;">
+            <b>✅ Berhasil!</b><br>
+            Laporan sudah terkirim. Terima kasih.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  const form = $("payForm");
+  const nama = $("nama");
+  const email = $("email");
+  const produk = $("produk");
+  const metode = $("metode");
+  const nominal = $("nominal");
+  const tanggal = $("tanggal");
+  const bank = $("bank");
+  const ref = $("ref");
+  const catatan = $("catatan");
+  const warn = $("warn");
+  const preview = $("preview");
+  const copyBtn = $("copyBtn");
+  const statusText = $("statusText");
+  const successBox = $("successBox");
+
+  $("year").textContent = new Date().getFullYear();
+  $("userAgent").value = navigator.userAgent;
+  $("pageUrl").value = location.href;
+
+  // Set _next to current site URL + #success (so it stays on your site)
+  // Replace "example.com" placeholder automatically
+  const nextInput = form.querySelector('input[name="_next"]');
+  if (nextInput) nextInput.value = location.origin + location.pathname + "#success";
+
+  const onlyDigits = (s) => (s || "").toString().replace(/[^\d]/g, "");
+  const formatRupiah = (digits) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  function validate() {
+    const ok = nama.value.trim() && produk.value.trim() && onlyDigits(nominal.value) && bank.value.trim();
+    warn.style.display = ok ? "none" : "block";
+    return !!ok;
+  }
+
+  function buildSummary() {
+    const n = onlyDigits(nominal.value);
+    const rp = n ? ("Rp " + formatRupiah(n)) : "-";
+    const when = tanggal.value ? tanggal.value.replace("T", " ") : "-";
+    return [
+      "LAPORAN TRANSFER",
+      `Nama: ${nama.value.trim() || "-"}`,
+      `Email: ${email.value.trim() || "-"}`,
+      `Produk: ${produk.value.trim() || "-"}`,
+      `Metode: ${metode.value}`,
+      `Nominal: ${rp}`,
+      `Waktu: ${when}`,
+      `Tujuan: ${bank.value.trim() || "-"}`,
+      `Ref: ${ref.value.trim() || "-"}`,
+      `Catatan: ${catatan.value.trim() || "-"}`
+    ].join("\n");
+  }
+
+  function updatePreview() {
+    preview.style.display = "block";
+    preview.textContent = buildSummary();
+  }
+
+  // Quick nominal buttons
+  const qbtns = Array.from(document.querySelectorAll(".qbtn"));
+  qbtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      qbtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      nominal.value = btn.dataset.amount;
+      nominal.dispatchEvent(new Event("input"));
+      validate();
+      updatePreview();
+    });
+  });
+
+  nominal.addEventListener("input", () => {
+    nominal.value = onlyDigits(nominal.value);
+  });
+
+  [nama, email, produk, metode, nominal, tanggal, bank, ref, catatan].forEach(el => {
+    el.addEventListener("input", () => {
+      validate();
+      updatePreview();
+    });
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    const txt = buildSummary();
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyBtn.textContent = "Tersalin ✓";
+      setTimeout(() => copyBtn.textContent = "Copy Ringkasan", 1200);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      copyBtn.textContent = "Tersalin ✓";
+      setTimeout(() => copyBtn.textContent = "Copy Ringkasan", 1200);
+    }
+  });
+
+  // Show success message if redirected with #success
+  if (location.hash === "#success") {
+    successBox.style.display = "block";
+    statusText.textContent = "Laporan terkirim";
+  }
+
+  // Validate before submit
+  form.addEventListener("submit", (e) => {
+    if (!validate()) {
+      e.preventDefault();
+      statusText.textContent = "Lengkapi data wajib";
+      return;
+    }
+    statusText.textContent = "Mengirim laporan...";
+  });
+
+  // init
+  updatePreview();
+  validate();
+</script>
+</body>
+</html>
